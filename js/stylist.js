@@ -95,10 +95,11 @@ function judge(ps, ctx = {}) {
   const layer = outer || mid, top = layer || base, tops = [outer, mid, base].filter(Boolean), nm = colorOf, m = ctx.mood;
 
   // Color story
+  const classic = bottom && base && (PAIRS[fam(bottom)]?.[fam(base)] ?? 0) >= 4;
   const strong = ps.filter(p => p.slot !== 'extra' && isAccent(p)), vivid = strong.filter(isVivid);
   const lights = [...tops, bottom, shoes].filter(Boolean).map(p => col(p).L), range = Math.max(...lights) - Math.min(...lights);
   if (vivid.length > 1) add('color', -14, `The ${nm(vivid[0])} and the ${nm(vivid[1])} compete for attention.`);
-  else if (!strong.length) add('color', range > .35 ? 7 : range > .2 ? 4 : -5, range > .35 ? 'All neutrals, spread from light to dark, so it looks calm but never flat.' : range > .2 ? 'All neutrals in a narrow range, quiet and tonal.' : 'Everything sits at the same depth, so the look goes flat.');
+  else if (!strong.length) add('color', range > .35 ? 7 : range > .2 ? 4 : classic ? 0 : -5, range > .35 ? 'All neutrals, spread from light to dark, so it looks calm but never flat.' : range > .2 ? 'All neutrals in a narrow range, quiet and tonal.' : 'Everything sits at the same depth, so the look goes flat.');
   else if (strong.length === 1) {
     const p = strong[0];
     add('color', isVivid(p) ? 4 : 7, `The ${nm(p)} is the one color. Everything around it is neutral, so it can lead.`);
@@ -136,7 +137,7 @@ function judge(ps, ctx = {}) {
     const near = tops.find(twin), tonal = near && col(near).L < .42 && col(bottom).L < .42 && (near.style?.tex !== bottom.style?.tex);
     if (tonal) add('contrast', -2, 'Dark on dark can work because the fabrics differ. Keep the shoes light.');
     else if (near) add('contrast', twin(top) ? -13 : -5, 'Top and bottom almost match, which looks like a suit that lost its other half.');
-    else add('contrast', Math.max(base && (PAIRS[fam(bottom)]?.[fam(base)] ?? 0) >= 4 ? 3 : -5, 7 - Math.abs(dl - BEST_STEP) * 18), dl > .18 ? `${dark ? 'Dark over light' : 'Light over dark'}: a clear break at the waist${dl < .45 ? ', without being harsh' : ''}.` : 'Top and bottom are close in depth, so color and texture separate them.');
+    else add('contrast', Math.max(classic ? 3 : -5, 7 - Math.abs(dl - BEST_STEP) * 18), dl > .18 ? `${dark ? 'Dark over light' : 'Light over dark'}: a clear break at the waist${dl < .45 ? ', without being harsh' : ''}.` : 'Top and bottom are close in depth, so color and texture separate them.');
   }
   for (const [a, b] of [[outer, mid], [layer, base]]) if (a && b && a !== b) {
     const d = delta(col(a), col(b)), dl = Math.abs(col(a).L - col(b).L);
@@ -153,7 +154,7 @@ function judge(ps, ctx = {}) {
   // Shoes: echo, temperature, weight
   if (shoes) {
     const parts = shoes.colors.map(c => lch(c.hex)), all = tops.concat(extra || []).flatMap(p => p.colors.map((c, i) => ({p, i, c: lch(c.hex), n: c.name.toLowerCase()})));
-    const hit = all.map(x => [Math.min(...parts.map(q => Math.abs(q.C - x.c.C) > .025 ? 1 : delta(q, x.c))), x]).sort((a, b) => a[0] - b[0])[0];
+    const hit = all.map(x => [Math.min(...parts.map(q => x.c.C > .03 && (q.C < .02 || gapOf(q.h, x.c.h) > 40) ? 1 : delta(q, x.c))), x]).sort((a, b) => a[0] - b[0])[0];
     if (hit && hit[0] < .09) add('shoes', 3, `The ${typeOf(shoes)} pick up the ${hit[1].n} of the ${typeOf(hit[1].p)}, which ties top and bottom together.`);
     else if (isWarm(shoes) && isWarm(bottom)) add('shoes', 3, 'Warm shoes under warm trousers keep the lower half in one family.');
     else if (col(shoes).L > .85 && col(bottom).L < .6) add('shoes', 3, 'Light shoes under dark trousers keep it relaxed.');
