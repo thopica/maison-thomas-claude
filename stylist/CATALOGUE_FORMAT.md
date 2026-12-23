@@ -38,3 +38,9 @@ The website copies from there. Partial deliveries are fine; add pieces as they a
 - `worn` and look images: JPEG, 4:5 portrait, 1600x2000. `spots` are percent from left and top of the image.
 - sRGB, no EXIF or location data, no HEIC or AVIF, under 600 KB each where possible.
 - Everything in this file is public. No sizes, prices paid, or purchase details unless thomas asks.
+
+## Worn layers
+
+`"figure": {"base": "figure/base.jpg", "size": [1600, 2000], "spots": {"base": [x, y], ...}, "layers": {"shirt01": {"image": "figure/shirt01.webp", "open": "figure/shirt01-open.webp"}}}`
+
+Every layer has the size of the base and is already in place. Order from the bottom: base, shoes, bottom, base top, open shirt, outer. A full picture in `looks` wins; a look with a missing layer is laid out flat. `stylist/sync.py` makes the small copies.

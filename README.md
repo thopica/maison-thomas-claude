@@ -19,7 +19,7 @@ Open http://localhost:8000. There is no build step, no account and no API key.
 - `js/app.js`: draws the pages. `js/local.js`: device storage, free-text requests and live weather.
 - `js/draw.js`: draws garments that have no photo.
 - `data/catalogue.json`: the pieces, the lookbook and the looks that have a picture.
-- `pieces/`, `looks/`: finished pictures.
+- `pieces/`, `looks/`: finished pictures. `figure/`: one photo of Thomas and a transparent layer per piece, stacked for any combination.
 - `stylist/`: notes per piece, the lookbook, and `sync.py`, which copies new pictures into the site.
 
 ## What is stored where

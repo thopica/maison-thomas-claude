@@ -1111,23 +1111,160 @@
    "spots": {
     "shirt03": [
      57,
-     33
+     41
     ],
     "tee01": [
-     48,
-     39
+     50,
+     33
     ],
     "chino02": [
-     54,
+     55,
      67
     ],
     "snkr02": [
-     59,
-     96
+     58,
+     92
     ]
    }
   }
  ],
+ "figure": {
+  "base": "figure/base.jpg",
+  "size": [
+   1600,
+   2000
+  ],
+  "layers": {
+   "chino01": {
+    "image": "figure/chino01.webp"
+   },
+   "chino02": {
+    "image": "figure/chino02.webp"
+   },
+   "jean01": {
+    "image": "figure/jean01.webp"
+   },
+   "jean02": {
+    "image": "figure/jean02.webp"
+   },
+   "shirt01": {
+    "image": "figure/shirt01.webp",
+    "open": "figure/shirt01-open.webp"
+   },
+   "shirt02": {
+    "image": "figure/shirt02.webp",
+    "open": "figure/shirt02-open.webp"
+   },
+   "shirt03": {
+    "image": "figure/shirt03.webp",
+    "open": "figure/shirt03-open.webp"
+   },
+   "shirt04": {
+    "image": "figure/shirt04.webp",
+    "open": "figure/shirt04-open.webp"
+   },
+   "over01": {
+    "image": "figure/over01.webp"
+   },
+   "over02": {
+    "image": "figure/over02.webp"
+   },
+   "over03": {
+    "image": "figure/over03.webp"
+   },
+   "polo01": {
+    "image": "figure/polo01.webp"
+   },
+   "polo02": {
+    "image": "figure/polo02.webp"
+   },
+   "polo03": {
+    "image": "figure/polo03.webp"
+   },
+   "polo04": {
+    "image": "figure/polo04.webp"
+   },
+   "polo05": {
+    "image": "figure/polo05.webp"
+   },
+   "polo06": {
+    "image": "figure/polo06.webp"
+   },
+   "polo07": {
+    "image": "figure/polo07.webp"
+   },
+   "polo08": {
+    "image": "figure/polo08.webp"
+   },
+   "polo09": {
+    "image": "figure/polo09.webp"
+   },
+   "polo10": {
+    "image": "figure/polo10.webp"
+   },
+   "polo11": {
+    "image": "figure/polo11.webp"
+   },
+   "polo12": {
+    "image": "figure/polo12.webp"
+   },
+   "tee01": {
+    "image": "figure/tee01.webp"
+   },
+   "tee02": {
+    "image": "figure/tee02.webp"
+   },
+   "tee03": {
+    "image": "figure/tee03.webp"
+   },
+   "tee04": {
+    "image": "figure/tee04.webp"
+   },
+   "tee05": {
+    "image": "figure/tee05.webp"
+   },
+   "tee06": {
+    "image": "figure/tee06.webp"
+   },
+   "tee07": {
+    "image": "figure/tee07.webp"
+   },
+   "snkr01": {
+    "image": "figure/snkr01.webp"
+   },
+   "snkr02": {
+    "image": "figure/snkr02.webp"
+   },
+   "snkr03": {
+    "image": "figure/snkr03.webp"
+   },
+   "snkr04": {
+    "image": "figure/snkr04.webp"
+   }
+  },
+  "spots": {
+   "base": [
+    50,
+    33
+   ],
+   "knit": [
+    43,
+    38
+   ],
+   "outer": [
+    57,
+    41
+   ],
+   "bottom": [
+    55,
+    67
+   ],
+   "shoes": [
+    58,
+    92
+   ]
+  }
+ },
  "front": [
   "shirt03",
   "tee01",
