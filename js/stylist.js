@@ -53,6 +53,38 @@ const need = temp => Math.max(1, Math.min(11.5, (24 - temp) / 2.2));
 const warmthOf = ps => ps.filter(p => ['base', 'knit', 'outer'].includes(p.slot)).reduce((n, p) => n + p.warmth, 0) + (ps.some(p => p.type === 'scarf') ? 1 : 0);
 const avgFormal = ps => { const w = ps.filter(p => p.slot !== 'extra'); return w.reduce((n, p) => n + p.formality, 0) / w.length; };
 
+// Color families, from the color's name first and its measurement otherwise.
+const fam = p => p._f || (p._f = (() => {
+  const n = p.colors[0].name.toLowerCase(), c = col(p);
+  if (isDenim(p) && /indigo/.test(n)) return 'navy';
+  if (/navy/.test(n)) return 'navy';
+  if (/olive|khaki green/.test(n)) return 'olive';
+  if (/camel|khaki|beige|tan|stone(?! grey)|brown|tobacco/.test(n)) return 'khaki';
+  if (/white|cream|ecru|sand|ivory/.test(n)) return 'light';
+  if (/black/.test(n)) return 'black';
+  if (/gr[ea]y|charcoal/.test(n)) return 'grey';
+  if (/pink/.test(n)) return 'pink';
+  if (c.C < .02) return c.L > .85 ? 'light' : c.L < .33 ? 'black' : 'grey';
+  if (c.h > 130 && c.h < 215) return c.C > .12 ? 'bright' : 'green';
+  if (c.h >= 215 && c.h < 290) return c.C > .12 ? 'bright' : c.L > .68 ? 'pale blue' : c.L < .38 ? 'navy' : 'blue';
+  return c.C > .12 ? 'bright' : c.L > .85 ? 'light' : 'warm';
+})());
+// What published menswear guides pair with each trouser color. 5 is a classic, below zero is advised against.
+// Sources are listed in stylist/SOURCES.md.
+const PAIRS = {
+  khaki: {'pale blue': 5, navy: 5, green: 4, light: 3, grey: 3, blue: 3, black: 2, pink: 2, olive: 1, warm: 2, khaki: -3, bright: -1},
+  olive: {light: 5, navy: 3, black: 3, grey: 3, 'pale blue': 3, khaki: 3, blue: 2, warm: 1, pink: 0, green: -8, olive: -8, bright: -7},
+  navy: {light: 5, 'pale blue': 4, grey: 4, olive: 4, khaki: 4, green: 3, pink: 3, black: 2, warm: 2, navy: 0, blue: -1, bright: -1},
+  grey: {navy: 4, black: 4, blue: 3, pink: 3, light: 2, 'pale blue': 2, green: 2, olive: 2, warm: 2, khaki: 1, grey: -2, bright: 0}
+};
+const CLASSIC = {
+  khaki: {'pale blue': 'Light blue with khaki is one of the oldest pairings in menswear.', navy: 'Navy over khaki is a classic, and it looks a little smarter than most casual pairs.', green: 'Green and khaki are both earth tones, so they sit together naturally.'},
+  olive: {light: 'White or cream is the cleanest partner for olive.', navy: 'Navy is dark and quiet enough to let olive show.', black: 'Black keeps olive sharp.'},
+  navy: {light: 'A light top over dark denim is a dependable contrast.', grey: 'Grey over dark denim is calm and hard to get wrong.', olive: 'Olive is the usual partner for dark denim.', 'pale blue': 'A pale blue is far enough from the dark denim to look chosen.'},
+  grey: {navy: 'Navy over grey is a classic pair.', black: 'Black gives pale grey a clear edge.'}
+};
+const TINTED = ['green', 'olive', 'blue', 'pale blue', 'pink', 'bright', 'warm'];
+
 // A medium step from top to trousers is easiest to wear: a clear break, no extremes.
 const BEST_STEP = .3;
 
@@ -64,26 +96,47 @@ function judge(ps, ctx = {}) {
 
   // Color story
   const strong = ps.filter(p => p.slot !== 'extra' && isAccent(p)), vivid = strong.filter(isVivid);
-  const lights = [...tops, bottom].filter(Boolean).map(p => col(p).L), range = Math.max(...lights) - Math.min(...lights);
+  const lights = [...tops, bottom, shoes].filter(Boolean).map(p => col(p).L), range = Math.max(...lights) - Math.min(...lights);
   if (vivid.length > 1) add('color', -14, `The ${nm(vivid[0])} and the ${nm(vivid[1])} compete for attention.`);
   else if (!strong.length) add('color', range > .35 ? 7 : range > .2 ? 4 : -5, range > .35 ? 'All neutrals, spread from light to dark, so it looks calm but never flat.' : range > .2 ? 'All neutrals in a narrow range, quiet and tonal.' : 'Everything sits at the same depth, so the look goes flat.');
   else if (strong.length === 1) {
-    const p = strong[0], foe = ps.find(q => q !== p && !['extra', 'shoes'].includes(q.slot) && !isDenim(q) && isWarm(q) !== isWarm(p) && gapOf(col(q).h, col(p).h) > 130 && col(q).C > .03);
-    add('color', (isVivid(p) ? 5 : 8) + (foe ? 3 : 0), foe ? `${cap(nm(p))} and ${nm(foe)} are near opposites on the color wheel, so each makes the other look richer.` : `The ${nm(p)} is the one color. Everything around it is neutral, so it can lead.`);
+    const p = strong[0];
+    add('color', isVivid(p) ? 4 : 7, `The ${nm(p)} is the one color. Everything around it is neutral, so it can lead.`);
   } else if (strong.length === 2) {
     const [a, b] = strong, g = hueGap(a, b), dl = Math.abs(col(a).L - col(b).L);
-    if (g < 35) add('color', dl > .12 ? 6 : -5, dl > .12 ? `${cap(nm(a))} and ${nm(b)} are the same family at different depths, which looks deliberate.` : `The ${nm(a)} and the ${nm(b)} are close but not the same, which can look like a mistake.`);
-    else if (g > 130) add('color', vivid.length ? -2 : 5, `${cap(nm(a))} and ${nm(b)} are opposites, softened because both are muted.`);
+    if (g < 35) add('color', dl > .15 ? 5 : -7, dl > .15 ? `${cap(nm(a))} and ${nm(b)} are the same family at different depths, which looks deliberate.` : `The ${nm(a)} and the ${nm(b)} are close but not the same, which can look like a mistake.`);
+    else if (g > 130) add('color', vivid.length ? -4 : 1, vivid.length ? '' : `${cap(nm(a))} and ${nm(b)} are opposites, softened because both are muted.`);
     else add('color', g < 70 ? 0 : -6, `${cap(nm(a))} next to ${nm(b)} needs confidence.`);
   } else add('color', strong.every(p => hueGap(p, strong[0]) < 40) ? 1 : -12, 'There are several colors here, so keep the rest very plain.');
+
+  // Known pairings with the trousers. What is worn open in front counts half, and so does what shows inside it.
+  if (bottom && base) {
+    const row = PAIRS[fam(bottom)] || {}, n = p => row[fam(p)] ?? 0, best = [base, layer].filter(Boolean).sort((a, b) => n(b) - n(a))[0];
+    const score = layer ? (n(base) + n(layer)) / 2 : n(base), low = [base, layer].filter(Boolean).find(p => n(p) <= -5);
+    add('pair', score, low ? `${cap(nm(low))} with ${nm(bottom)} trousers is a pair most guides advise against.` : score >= 3 ? CLASSIC[fam(bottom)]?.[fam(best)] || '' : '');
+  }
+  if (base && fam(bottom || base) === 'navy' && isDenim(bottom) && ['blue', 'navy'].includes(fam(base)) && !(col(base).L < .36) && Math.abs(col(base).L - col(bottom).L) < .2) add('contrast', -6, `The ${nm(base)} is too close to the denim. Go clearly lighter or darker.`);
+  // One tinted family in two layers needs a clear step in depth, or it looks like a near miss.
+  if (layer && base && fam(layer) === fam(base) && TINTED.includes(fam(base)) && !(strong.length === 2 && strong.includes(layer) && strong.includes(base)) && Math.abs(col(layer).L - col(base).L) < .15) add('color', -7, `The ${nm(layer)} and the ${nm(base)} are close but not the same, which can look like a mistake.`);
+  // One statement at a time: a vivid color, big lettering or a busy print.
+  const loudOnes = ps.filter(p => p.slot !== 'extra' && (isVivid(p) || (p.style?.logo || 0) > 1 || (p.pattern === 'graphic' && p.type !== 'tee')));
+  if (loudOnes.length > 1) add('color', -9, 'There are two statement pieces here, and one is enough.');
+  // Outfits rate best when their colors match moderately: something repeats, but not everything.
+  {
+    const w = ps.filter(p => p.slot !== 'extra'), kin = (a, b) => fam(a) === fam(b) || delta(col(a), col(b)) < .07 || (col(a).C > .03 && col(b).C > .03 && hueGap(a, b) < 35 && Math.abs(col(a).L - col(b).L) < .4);
+    let n = 0, all = 0; w.forEach((a, i) => w.slice(i + 1).forEach(b => { all++; if (kin(a, b)) n++; }));
+    const share = n / all; if (all > 2) add('match', share > .6 ? -5 : share > 0 ? 3 : 0, share > .6 ? 'Nearly every piece matches, which looks too planned.' : '');
+  }
 
   // Contrast between top and bottom, and between layers
   if (bottom && top) {
     // With an open layer, the piece inside it can carry the contrast.
     const step = p => Math.abs(col(p).L - col(bottom).L), main = layer && base && step(base) > step(layer) ? base : top;
-    const dl = step(main), twin = p => !isPattern(p) && delta(col(p), col(bottom)) < .09 && ((col(p).C < .018 && col(bottom).C < .018) || hueGap(p, bottom) < 60), dark = col(main).L < col(bottom).L;
-    if (tops.some(twin)) add('contrast', twin(top) ? -13 : -5, 'Top and bottom almost match, which looks like a suit that lost its other half.');
-    else add('contrast', Math.max(-5, 7 - Math.abs(dl - BEST_STEP) * 18), dl > .18 ? `${dark ? 'Dark over light' : 'Light over dark'}: a clear break at the waist${dl < .45 ? ', without being harsh' : ''}.` : 'Top and bottom are close in depth, so color and texture separate them.');
+    const dl = step(main), twin = p => !isPattern(p) && delta(col(p), col(bottom)) < .09 && ((col(p).C < .018 && col(bottom).C < .018) || (hueGap(p, bottom) < 60 && Math.abs(col(p).C - col(bottom).C) < .015)), dark = col(main).L < col(bottom).L;
+    const near = tops.find(twin), tonal = near && col(near).L < .42 && col(bottom).L < .42 && (near.style?.tex !== bottom.style?.tex);
+    if (tonal) add('contrast', -2, 'Dark on dark can work because the fabrics differ. Keep the shoes light.');
+    else if (near) add('contrast', twin(top) ? -13 : -5, 'Top and bottom almost match, which looks like a suit that lost its other half.');
+    else add('contrast', Math.max(base && (PAIRS[fam(bottom)]?.[fam(base)] ?? 0) >= 4 ? 3 : -5, 7 - Math.abs(dl - BEST_STEP) * 18), dl > .18 ? `${dark ? 'Dark over light' : 'Light over dark'}: a clear break at the waist${dl < .45 ? ', without being harsh' : ''}.` : 'Top and bottom are close in depth, so color and texture separate them.');
   }
   for (const [a, b] of [[outer, mid], [layer, base]]) if (a && b && a !== b) {
     const d = delta(col(a), col(b)), dl = Math.abs(col(a).L - col(b).L);
@@ -100,8 +153,8 @@ function judge(ps, ctx = {}) {
   // Shoes: echo, temperature, weight
   if (shoes) {
     const parts = shoes.colors.map(c => lch(c.hex)), all = tops.concat(extra || []).flatMap(p => p.colors.map((c, i) => ({p, i, c: lch(c.hex), n: c.name.toLowerCase()})));
-    const hit = all.map(x => [Math.min(...parts.map(q => delta(q, x.c))), x]).sort((a, b) => a[0] - b[0])[0];
-    if (hit && hit[0] < .09) add('shoes', hit[1].c.L > .8 ? 3 : 5, `The ${typeOf(shoes)} pick up the ${hit[1].n} of the ${typeOf(hit[1].p)}, which ties top and bottom together.`);
+    const hit = all.map(x => [Math.min(...parts.map(q => Math.abs(q.C - x.c.C) > .025 ? 1 : delta(q, x.c))), x]).sort((a, b) => a[0] - b[0])[0];
+    if (hit && hit[0] < .09) add('shoes', 3, `The ${typeOf(shoes)} pick up the ${hit[1].n} of the ${typeOf(hit[1].p)}, which ties top and bottom together.`);
     else if (isWarm(shoes) && isWarm(bottom)) add('shoes', 3, 'Warm shoes under warm trousers keep the lower half in one family.');
     else if (col(shoes).L > .85 && col(bottom).L < .6) add('shoes', 3, 'Light shoes under dark trousers keep it relaxed.');
     else add('shoes', 0, '');
@@ -115,18 +168,21 @@ function judge(ps, ctx = {}) {
   else if (outer && base) add('shape', 1, `Worn open, the ${typeOf(outer)} frames the ${typeOf(base)} and lengthens the body.`);
   if (outer?.type === 'overshirt' && mid?.type === 'overshirt') add('shape', -26, 'Two shirts over each other add bulk.');
   if (outer?.type === 'overshirt' && base?.type === 'shirt') add('shape', -1, '');
+  // The usual advice for an open overshirt is a plain light, grey or navy piece inside.
+  if (layer?.type === 'overshirt' && base?.type === 'tee' && !base.style?.logo) add('layers', 1, '');
+  if (layer && base && ['light', 'grey', 'navy'].includes(fam(base)) && fam(base) !== fam(layer)) add('layers', 2, '');
 
   // Texture
   const tex = [...new Set([...tops, bottom, shoes].filter(Boolean).map(p => p.style?.tex || p.material || p.type))];
   const rich = tops.concat(bottom || []).filter(p => /denim|knit|brushed|oxford|pique|wool|suede/.test(p.style?.tex || p.material || ''));
   add('texture', tex.length >= 4 ? 4 : tex.length === 3 ? 2 : -2, rich.length > 1 ? `${cap(texName(rich[0]))} against ${texName(rich.find(p => texName(p) !== texName(rich[0])) || shoes)}: the surfaces differ, so plain colors stay interesting.` : '');
   const den = [...tops, bottom].filter(p => p && isDenim(p));
-  if (den.length > 1) { const d = delta(col(den[0]), col(den[1])); add('texture', den.length > 2 ? -16 : d < .2 ? -10 : -1, d < .2 ? 'Two denims this close in color fight each other.' : 'Two denims work here because one is much darker.'); }
-  if (shoes?.style?.tex === 'mesh') { const f = Math.max(...tops.concat(bottom || []).map(p => p.formality)); if (f >= 4) add('texture', -7, 'Mesh runners pull smart pieces down.'); }
+  if (den.length > 1) { const d = delta(col(den[0]), col(den[1])); add('texture', den.length > 2 ? -16 : d < .2 ? -12 : 1, d < .2 ? 'Two denims this close in color fight each other.' : 'Two denims work here because the washes are at least two shades apart.'); }
+  if (shoes?.style?.tex === 'mesh') { const f = Math.max(...tops.concat(bottom || []).map(p => p.formality)); if (f >= 4 || (ctx.occasion && OCCASIONS[ctx.occasion].f > 2.6)) add('texture', -7, 'Mesh runners pull smart pieces down.'); }
 
   // Pattern and logos
   const pat = ps.filter(isPattern), loud = ps.reduce((n, p) => Math.max(n, p.style?.logo || 0), 0), logos = tops.filter(p => p.style?.logo).length;
-  if (pat.length > 1) add('pattern', -14, 'Two patterns are one too many.');
+  if (pat.length > 1) add('pattern', -20, 'Two patterns are one too many.');
   else if (pat.length) {
     const p = pat[0], busy = p.pattern === 'graphic';
     if (busy && mid === openOf(p)) add('pattern', loud > 1 ? -26 : -7, 'A busy print works better buttoned than open over another top.');
@@ -163,7 +219,7 @@ function judge(ps, ctx = {}) {
   if (m === 'prep') add('style', (base?.type === 'shirt' || base?.type === 'polo' ? 5 : -3) + (strong.length === 1 ? 2 : 0) + (bottom?.type === 'chinos' ? 2 : 0), '');
   if (m === 'bold') add('style', (vivid.length === 1 ? 9 : 0) + (pat.length === 1 ? 5 : 0) + (strong.length ? 2 : -4), '');
   if (ctx.recent) add('worn', -ps.reduce((n, p) => { const d = ctx.recent[p.id]; return n + (d != null && d < 7 ? (7 - d) * (p.slot === 'bottom' || p.slot === 'shoes' ? .3 : 1) : 0); }, 0), '');
-  if (PICKS.has(keyOf(ps))) add('pick', 9, '');
+  if (PICKS.has(keyOf(ps))) add('pick', 4, '');
   if (PHOTOS.has(keyOf(ps))) add('photo', 8, '');
   return out;
 }
@@ -177,7 +233,7 @@ const typeOf = p => ({crewneck: 'knit', quarterzip: 'knit', chinos: 'chinos', tr
 const texName = p => ({denim: 'denim', knit: 'knit', brushed: 'brushed flannel', oxford: 'oxford cotton', pique: 'piqué', twill: 'cotton twill', leather: 'leather', suede: 'suede', mesh: 'mesh', jersey: 'jersey', smooth: 'smooth cotton'}[p.style?.tex] || (p.material || p.type).toLowerCase());
 const topics = (ps, ctx) => { const t = {}; judge(ps, ctx).forEach(([k, n]) => t[k] = (t[k] || 0) + n); return t; };
 // In a few words, what a swap improves over the piece it replaces.
-const BETTER = {color: 'Better color story', contrast: 'Better contrast', layers: 'Clearer layers', face: 'Kinder near the face', shoes: 'Ties in better with the shoes', shape: 'Better shape', texture: 'More texture', pattern: 'Calmer', dress: 'Fits the occasion better', weather: 'Better for the weather'};
+const BETTER = {color: 'Better color story', pair: 'A better match for the trousers', match: 'Better balanced colors', contrast: 'Better contrast', layers: 'Clearer layers', face: 'Kinder near the face', shoes: 'Ties in better with the shoes', shape: 'Better shape', texture: 'More texture', pattern: 'Calmer', dress: 'Fits the occasion better', weather: 'Better for the weather'};
 function swapNote(look, slot, p, ctx) {
   const now = look.find(q => q.slot === slot), next = arrange([...look.filter(q => q !== now), p]), a = topics(look, ctx), b = topics(next, ctx);
   const d = Object.keys(BETTER).map(k => [(b[k] || 0) - (a[k] || 0), k]).sort((x, y) => y[0] - x[0]);
@@ -253,7 +309,7 @@ function describe(look, ctx) {
   const f = avgFormal(look), fit = Object.entries(OCCASIONS).map(([k, o]) => ({k, label: o.label, pct: Math.max(8, Math.round(100 - Math.abs(f - o.f) * 48))})).sort((a, b) => b.pct - a.pct);
   const occ = ctx.occasion || PICKS.get(keyOf(look))?.occasion || fit[0].k, mid = 24 - warmthOf(look) * 2.2;
   const said = judge(look, {...ctx, occasion: occ}), best = k => said.filter(x => x[2] && k.includes(x[0]) && x[1] > 0).sort((a, b) => b[1] - a[1])[0]?.[2];
-  const notes = [['Color', best(['color'])], ['Contrast', best(['contrast', 'layers'])], ['Texture', best(['texture', 'pattern'])], ['Shape', best(['shape'])], ['Shoes', best(['shoes'])], ['Near the face', best(['face'])]].filter(x => x[1]);
+  const notes = [['Color', best(['color', 'pair'])], ['Contrast', best(['contrast', 'layers'])], ['Texture', best(['texture', 'pattern'])], ['Shape', best(['shape'])], ['Shoes', best(['shoes'])], ['Near the face', best(['face'])]].filter(x => x[1]);
   const watch = said.filter(x => x[2] && x[1] <= -4).sort((a, b) => a[1] - b[1])[0]?.[2];
   const how = [];
   if (base?.type === 'shirt') how.push([base, knit ? 'Keep the collar inside the knit and let a finger of cuff show at the wrist.' : f > 3 ? 'Tuck it in, then pull it up slightly so it is not tight. One button open.' : 'Leave it untucked if the hem stops mid-fly. Roll the sleeves twice.']);

@@ -18,6 +18,28 @@ const art = p => p.images?.cutout ? `<img src="${esc(p.images.cutout)}" alt="" l
 const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
 const ids = ps => ps.map(p => p.id);
 const twin = ps => (data.looks || []).find(l => l.image && same(l.pieces, ids(ps.filter(p => p.slot !== 'extra'))));
+// Any combination on thomas: one photo of thomas with a transparent layer for each piece, all the same size.
+// Null when a piece has no layer yet, so the look is laid out flat instead.
+const dressed = (ps, small) => {
+  const f = data.figure; if (!f?.base) return null;
+  const worn = ['shoes', 'bottom', 'base', 'knit', 'outer'].map(s => ps.find(p => p.slot === s)).filter(Boolean);
+  const files = worn.map(p => f.layers?.[p.id]?.[p.src ? 'open' : 'image']);
+  if (!files.length || !files.every(Boolean)) return null;
+  return [f.base, ...files].map(x => small ? x.replace('figure/', 'figure/small/').replace(/\.\w+$/, '.webp') : x);
+};
+const spotLinks = list => list.map(([p, [x, y]]) => `<a class="spot" style="left:${+x}%;top:${+y}%" href="#piece-${p.id}" aria-label="${esc(p.name)}"></a>`).join('');
+const onThomas = (ps, big) => {
+  const t = twin(ps); if (t) return `<img src="${esc(t.image)}" alt="${big ? 'Thomas wearing the complete look' : ''}">${big ? spotLinks(Object.entries(t.spots || {}).filter(([id]) => byId.has(id)).map(([id, at]) => [byId.get(id), at])) : ''}`;
+  const files = dressed(ps, !big); if (!files) return '';
+  return `<div class="on" data-look="${ids(ps).join('-')}">${files.map((x, i) => `<img src="${esc(x)}" alt="${big && !i ? 'Thomas wearing the complete look' : ''}">`).join('')}${big ? spotLinks(ps.filter(p => data.figure.spots?.[p.slot]).map(p => [p, data.figure.spots[p.slot]])) : ''}</div>`;
+};
+// Shows a dressed figure only once every layer has loaded. If one is missing, the flat layout takes over.
+const reveal = el => {
+  el.dataset.seen = '1';
+  Promise.all([...el.querySelectorAll('img')].map(i => new Promise((ok, no) => { const end = () => i.naturalWidth ? ok() : no(); i.complete ? end() : (i.onload = i.onerror = end); })))
+    .then(() => el.classList.add('ready'), () => { el.outerHTML = layout(arrange(el.dataset.look.split('-').map(id => byId.get(id))), !!el.closest('.mag')); });
+};
+new MutationObserver(() => main.querySelectorAll('.on:not([data-seen])').forEach(reveal)).observe(main, {childList: true, subtree: true});
 // The look on an invisible figure in the room. A photo of the look replaces it when there is one.
 // Photographed pieces are laid out side by side instead, since flat photos don't stack into a figure.
 const LAY = {
@@ -43,8 +65,8 @@ const named = (ps, d) => {
   titles.set(h, t); return t;
 };
 const cover = (ps, line, ctx) => {
-  const d = describe(ps, ctx || {}), t = twin(ps), list = ps.filter(p => p.slot !== 'extra').map(lower).join(', ');
-  return `<a class="cover" href="#${lookHash(ps)}"><div class="room">${t ? `<img src="${esc(t.image)}" alt="">` : figure(ps)}</div><h3>${esc(named(ps, d))}</h3><p>${esc(line || list.charAt(0).toUpperCase() + list.slice(1))}</p></a>`;
+  const d = describe(ps, ctx || {}), list = ps.filter(p => p.slot !== 'extra').map(lower).join(', ');
+  return `<a class="cover" href="#${lookHash(ps)}"><div class="room">${onThomas(ps) || figure(ps)}</div><h3>${esc(named(ps, d))}</h3><p>${esc(line || list.charAt(0).toUpperCase() + list.slice(1))}</p></a>`;
 };
 const colors = p => p.colors.map(c => c.name).join(' / ');
 const card = p => `<div class="card"><div class="pic"><a href="#piece-${p.id}" aria-label="${esc(p.name)}">${art(p)}${p.images?.worn ? `<img class="worn" src="${esc(p.images.worn)}" alt="" loading="lazy">` : ''}</a>${markBtn([p.id], p.name)}<a class="style" href="#style-${p.id}">Style this piece <span aria-hidden="true">→</span></a></div><a href="#piece-${p.id}"><h3>${esc(p.name)}</h3><p class="caps">${esc(colors(p))}</p></a></div>`;
@@ -179,7 +201,7 @@ let current = null;
 function magazine(ps, ctx, days) {
   ps = SLOTS.map(s => ps.find(p => p.slot === s)).filter(Boolean);
   current = {ps, ctx};
-  const d = describe(ps, ctx), t = twin(ps), say = note?.hash === location.hash && note.text ? note : null;
+  const d = describe(ps, ctx), say = note?.hash === location.hash && note.text ? note : null;
   const best = d.fit.filter(f => f.pct >= 80), how = new Map(d.how), list = ids(ps);
   const wornToday = wears.find(w => w.date === today()), isWorn = wornToday && same(wornToday.pieces || [], list), kept = isMarked(list);
   const absent = ['outer', 'knit', 'extra'].filter(s => !ps.some(p => p.slot === s) && forSlot(pieces, s).length);
@@ -190,7 +212,7 @@ function magazine(ps, ctx, days) {
   const others = compose(pieces, {occasion: d.occ, mood: 'classic', ...ctx, seed: 0, temp: ctx.temp ?? Math.round((d.low + d.high) / 2)}, [anchor], 4).filter(l => !same(ids(l.pieces), list)).slice(0, 3);
   const pal = [...new Map(ps.map(p => [p.colors[0].hex, {...p.colors[0], w: {outer: 5, knit: 4, bottom: 4, base: 2.4, shoes: 1.8, extra: 1.6}[p.slot]}])).values()];
   const eyebrow = days ? `<p class="caps eyebrow">Today's look <span aria-hidden="true">/</span> ${Array.from({length: days}, (_, i) => `<button data-day="${i}" aria-pressed="${i === dayIx}" aria-label="Look ${i + 1}">0${i + 1}</button>`).join('')}</p>` : `<p class="caps eyebrow">${esc(OCCASIONS[d.occ].label)}</p>`;
-  return `<article><section class="mag"><div class="room">${t ? `<img src="${esc(t.image)}" alt="Thomas wearing the complete look">${Object.entries(t.spots || {}).filter(([id]) => byId.has(id)).map(([id, [x, y]]) => `<a class="spot" style="left:${+x}%;top:${+y}%" href="#piece-${id}" aria-label="${esc(byId.get(id).name)}"></a>`).join('')}` : figure(ps, true) + seeMe(ps)}</div>
+  return `<article><section class="mag"><div class="room">${onThomas(ps, true) || figure(ps, true) + seeMe(ps)}</div>
     <div class="tx">${eyebrow}<h1>${esc(say?.title || named(ps, d))}</h1><p class="lead">${esc(d.lead)}</p>
     <ul class="set n${ps.length}">${ps.map(p => `<li><a href="#piece-${p.id}" aria-label="${esc(p.name)}">${art(p)}</a><button class="link" data-swap="${p.slot}" aria-expanded="${openSwap === p.slot}" aria-label="Swap ${esc(p.name)}">${openSwap === p.slot ? 'Close' : 'Swap'}</button></li>`).join('')}</ul>
     ${openSwap ? strip(openSwap) : ''}<div class="acts">${owner && db ? `<button class="btn" data-wore ${isWorn ? 'disabled' : ''}>${isWorn ? 'Worn today' : 'Wear today'}</button>` : `<button class="btn" data-mark="${list.join('-')}">${kept ? 'Saved' : 'Save this look'}</button>`}

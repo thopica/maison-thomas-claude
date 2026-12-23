@@ -34,7 +34,8 @@ header nav a[aria-current],#nav-history[aria-current]{box-shadow:inset 0 -2px va
 .tools{justify-self:end;display:flex;align-items:center;gap:clamp(10px,2vw,28px);margin-right:-10px;--claude-color:var(--ink);--claude-background:var(--paper);--claude-radius:0}
 
 .room{position:relative;background:#5a3322 url(../img/room.svg) center bottom/cover;overflow:hidden}
-.room>img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.room>img,.on img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.on{position:absolute;inset:0;opacity:0;transition:opacity .35s}.on.ready{opacity:1}.on img{position:absolute;inset:0}
 .figure{position:absolute;left:50%;bottom:5%;height:83%;aspect-ratio:400/900;transform:translateX(-50%)}
 .figure>*{position:absolute;left:0;top:0;width:100%;aspect-ratio:4/5;filter:drop-shadow(0 8px 10px #0005);pointer-events:none}
 .figure>a>*{pointer-events:auto}.figure .f-bottom{top:42%}.figure .f-shoes{width:58%;left:21%;top:68.5%}
@@ -160,7 +161,7 @@ footer>p:last-child{grid-column:1/-1;color:#cfd8d1;font-size:15px}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* Photos of a complete look keep their full height, so the shoes always show. */
-.mag .room:has(>img){aspect-ratio:4/5;align-self:start;max-height:none!important}
+.mag .room:has(>img),.mag .room:has(>.on){aspect-ratio:4/5;align-self:start;max-height:none!important}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.set.n5,.set.n6{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){
   header{grid-template-columns:44px 1fr auto;height:100px;padding-top:4px}
