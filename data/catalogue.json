@@ -1,0 +1,1434 @@
+{
+ "sample": false,
+ "pieces": [
+  {
+   "id": "chino01",
+   "slot": "bottom",
+   "type": "chinos",
+   "name": "Camel chinos",
+   "colors": [
+    {
+     "name": "Camel",
+     "hex": "#bdb197"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Cotton twill",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 2,
+   "formality": 4,
+   "rain": false,
+   "note": "Slim, tapered chinos by Selected with a tortoiseshell button. The easiest smart trouser in the wardrobe.",
+   "images": {
+    "cutout": "pieces/chino01.webp"
+   },
+   "style": {
+    "tex": "twill",
+    "fit": "slim",
+    "logo": 0
+   }
+  },
+  {
+   "id": "chino02",
+   "slot": "bottom",
+   "type": "chinos",
+   "name": "Olive chinos",
+   "colors": [
+    {
+     "name": "Olive",
+     "hex": "#5a6458"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Cotton twill",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 2,
+   "formality": 4,
+   "rain": false,
+   "note": "Straight, clean-fronted chinos in deep olive. They work as a neutral under blue, cream and grey.",
+   "images": {
+    "cutout": "pieces/chino02.webp"
+   },
+   "style": {
+    "tex": "twill",
+    "fit": "straight",
+    "logo": 0
+   }
+  },
+  {
+   "id": "jean01",
+   "slot": "bottom",
+   "type": "jeans",
+   "name": "Raw indigo jeans",
+   "colors": [
+    {
+     "name": "Dark indigo",
+     "hex": "#364a65"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Denim",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 3,
+   "formality": 3,
+   "rain": false,
+   "note": "Dark, barely washed denim with a cropped hem. Smart enough for a polo and leather sneakers.",
+   "images": {
+    "cutout": "pieces/jean01.webp"
+   },
+   "style": {
+    "tex": "denim",
+    "fit": "straight",
+    "logo": 0,
+    "crop": true
+   }
+  },
+  {
+   "id": "jean02",
+   "slot": "bottom",
+   "type": "jeans",
+   "name": "Stone grey five-pocket trousers",
+   "colors": [
+    {
+     "name": "Stone grey",
+     "hex": "#a9b6b8"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Cotton twill",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 2,
+   "formality": 3,
+   "rain": false,
+   "note": "Soft grey five-pocket trousers by El Ganso with a slim leg. A lighter alternative to jeans.",
+   "images": {
+    "cutout": "pieces/jean02.webp"
+   },
+   "style": {
+    "tex": "twill",
+    "fit": "slim",
+    "logo": 0
+   }
+  },
+  {
+   "id": "shirt01",
+   "slot": "base",
+   "type": "shirt",
+   "name": "Light blue oxford shirt",
+   "colors": [
+    {
+     "name": "Light blue",
+     "hex": "#becde3"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Cotton oxford",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 2,
+   "formality": 4,
+   "rain": false,
+   "note": "Button-down oxford by Polo Ralph Lauren. The core business casual shirt, tucked or open over a tee.",
+   "images": {
+    "cutout": "pieces/shirt01.webp"
+   },
+   "style": {
+    "tex": "oxford",
+    "fit": "regular",
+    "logo": 1
+   }
+  },
+  {
+   "id": "shirt02",
+   "slot": "base",
+   "type": "shirt",
+   "name": "Navy floral shirt",
+   "colors": [
+    {
+     "name": "Navy",
+     "hex": "#23283c"
+    },
+    {
+     "name": "Cream",
+     "hex": "#ece6da"
+    }
+   ],
+   "pattern": "graphic",
+   "material": "Cotton",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "warmth": 2,
+   "formality": 3,
+   "rain": false,
+   "note": "Dense cream blossom print on navy by Michael Kors. Keep everything around it plain.",
+   "images": {
+    "cutout": "pieces/shirt02.webp"
+   },
+   "style": {
+    "tex": "print",
+    "fit": "regular",
+    "logo": 0,
+    "light": 0.5
+   }
+  },
+  {
+   "id": "shirt03",
+   "slot": "base",
+   "type": "shirt",
+   "name": "Washed denim shirt",
+   "colors": [
+    {
+     "name": "Washed blue",
+     "hex": "#8cabcb"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Denim",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 2,
+   "formality": 3,
+   "rain": false,
+   "note": "Button-down denim shirt by Ralph Lauren. Wear it closed as a shirt or open as a light layer.",
+   "images": {
+    "cutout": "pieces/shirt03.webp"
+   },
+   "style": {
+    "tex": "denim",
+    "fit": "regular",
+    "logo": 1
+   }
+  },
+  {
+   "id": "shirt04",
+   "slot": "base",
+   "type": "shirt",
+   "name": "Washed grey denim shirt",
+   "colors": [
+    {
+     "name": "Washed grey",
+     "hex": "#a7adb5"
+    }
+   ],
+   "pattern": "texture",
+   "material": "Denim",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 2,
+   "formality": 3,
+   "rain": false,
+   "note": "Faded grey denim shirt by Dondup with tonal buttons. A quieter take on the blue one.",
+   "images": {
+    "cutout": "pieces/shirt04.webp"
+   },
+   "style": {
+    "tex": "denim",
+    "fit": "regular",
+    "logo": 0
+   }
+  },
+  {
+   "id": "over01",
+   "slot": "outer",
+   "type": "overshirt",
+   "name": "Black military overshirt",
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#343e49"
+    }
+   ],
+   "pattern": "solid",
+   "seasons": [
+    "autumn",
+    "winter",
+    "spring"
+   ],
+   "warmth": 3,
+   "formality": 4,
+   "rain": false,
+   "note": "Dark overshirt by The Kooples with epaulettes, flap pockets and snap buttons. The sharpest layer here.",
+   "images": {
+    "cutout": "pieces/over01.webp"
+   },
+   "style": {
+    "tex": "smooth",
+    "fit": "regular",
+    "logo": 0
+   }
+  },
+  {
+   "id": "over02",
+   "slot": "outer",
+   "type": "overshirt",
+   "name": "Grey flannel overshirt",
+   "colors": [
+    {
+     "name": "Mid grey",
+     "hex": "#abb6bc"
+    }
+   ],
+   "pattern": "texture",
+   "seasons": [
+    "autumn",
+    "winter"
+   ],
+   "warmth": 3,
+   "formality": 3,
+   "rain": false,
+   "note": "Brushed grey overshirt by Mango with two flap pockets and horn-look buttons. Works like a soft jacket.",
+   "images": {
+    "cutout": "pieces/over02.webp"
+   },
+   "style": {
+    "tex": "brushed",
+    "fit": "regular",
+    "logo": 0
+   }
+  },
+  {
+   "id": "over03",
+   "slot": "outer",
+   "type": "overshirt",
+   "name": "Green denim work shirt",
+   "colors": [
+    {
+     "name": "Washed green",
+     "hex": "#748e84"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Denim",
+   "seasons": [
+    "autumn",
+    "winter",
+    "spring"
+   ],
+   "warmth": 3,
+   "formality": 2,
+   "rain": false,
+   "note": "Heavy washed green denim by Carhartt WIP with a red heart patch on the pocket. Wear it open over a tee.",
+   "images": {
+    "cutout": "pieces/over03.webp"
+   },
+   "style": {
+    "tex": "denim",
+    "fit": "regular",
+    "logo": 1
+   }
+  },
+  {
+   "id": "polo01",
+   "slot": "base",
+   "type": "polo",
+   "name": "Dark navy textured polo",
+   "colors": [
+    {
+     "name": "Dark navy",
+     "hex": "#212e3a"
+    }
+   ],
+   "pattern": "texture",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "warmth": 1,
+   "formality": 4,
+   "rain": false,
+   "note": "Fine-textured polo by Zara with an open collar. Reads almost black and dresses up easily.",
+   "images": {
+    "cutout": "pieces/polo01.webp"
+   },
+   "style": {
+    "tex": "knit",
+    "fit": "regular",
+    "logo": 0
+   }
+  },
+  {
+   "id": "polo02",
+   "slot": "base",
+   "type": "polo",
+   "name": "Pink pique polo",
+   "colors": [
+    {
+     "name": "Light pink",
+     "hex": "#e7c8ea"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Cotton pique",
+   "seasons": [
+    "spring",
+    "summer"
+   ],
+   "warmth": 1,
+   "formality": 3,
+   "rain": false,
+   "note": "Classic Lacoste polo in soft pink. Best with olive, camel or grey trousers.",
+   "images": {
+    "cutout": "pieces/polo02.webp"
+   },
+   "style": {
+    "tex": "pique",
+    "fit": "regular",
+    "logo": 1
+   }
+  },
+  {
+   "id": "polo03",
+   "slot": "base",
+   "type": "polo",
+   "name": "Washed green polo",
+   "colors": [
+    {
+     "name": "Sea green",
+     "hex": "#4d8b82"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Cotton pique",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "warmth": 1,
+   "formality": 2,
+   "rain": false,
+   "note": "Garment-washed polo by Scotch & Soda with a small blue emblem.",
+   "images": {
+    "cutout": "pieces/polo03.webp"
+   },
+   "style": {
+    "tex": "pique",
+    "fit": "regular",
+    "logo": 1
+   }
+  },
+  {
+   "id": "polo04",
+   "slot": "base",
+   "type": "polo",
+   "name": "Sand knitted polo",
+   "colors": [
+    {
+     "name": "Sand",
+     "hex": "#dfdcd4"
+    }
+   ],
+   "pattern": "texture",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "warmth": 2,
+   "formality": 4,
+   "rain": false,
+   "note": "Fine-knit polo by Selected with ribbed cuffs and hem. A dressier option than pique.",
+   "images": {
+    "cutout": "pieces/polo04.webp"
+   },
+   "style": {
+    "tex": "knit",
+    "fit": "regular",
+    "logo": 0
+   }
+  },
+  {
+   "id": "polo05",
+   "slot": "base",
+   "type": "polo",
+   "name": "Bright green polo",
+   "colors": [
+    {
+     "name": "Bright green",
+     "hex": "#00d993"
+    },
+    {
+     "name": "Coral",
+     "hex": "#e0706a"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Cotton pique",
+   "seasons": [
+    "spring",
+    "summer"
+   ],
+   "warmth": 1,
+   "formality": 2,
+   "rain": false,
+   "note": "Vivid green Polo Ralph Lauren with a coral pony. Let it be the only strong color.",
+   "images": {
+    "cutout": "pieces/polo05.webp"
+   },
+   "style": {
+    "tex": "pique",
+    "fit": "regular",
+    "logo": 1
+   }
+  },
+  {
+   "id": "polo06",
+   "slot": "base",
+   "type": "polo",
+   "name": "Teal grey polo",
+   "colors": [
+    {
+     "name": "Slate teal",
+     "hex": "#53797f"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Cotton pique",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "warmth": 1,
+   "formality": 3,
+   "rain": false,
+   "note": "Muted teal polo by Silbon with a small white racket emblem.",
+   "images": {
+    "cutout": "pieces/polo06.webp"
+   },
+   "style": {
+    "tex": "pique",
+    "fit": "regular",
+    "logo": 1
+   }
+  },
+  {
+   "id": "polo07",
+   "slot": "base",
+   "type": "polo",
+   "name": "Dark olive zip polo",
+   "colors": [
+    {
+     "name": "Dark olive",
+     "hex": "#4d4c48"
+    }
+   ],
+   "pattern": "solid",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "warmth": 1,
+   "formality": 4,
+   "rain": false,
+   "note": "Half-zip polo by Selected with a textured collar. Clean and modern under an overshirt.",
+   "images": {
+    "cutout": "pieces/polo07.webp"
+   },
+   "style": {
+    "tex": "smooth",
+    "fit": "regular",
+    "logo": 0
+   }
+  },
+  {
+   "id": "polo08",
+   "slot": "base",
+   "type": "polo",
+   "name": "Cobalt knitted polo",
+   "colors": [
+    {
+     "name": "Cobalt blue",
+     "hex": "#033abc"
+    }
+   ],
+   "pattern": "solid",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "warmth": 2,
+   "formality": 4,
+   "rain": false,
+   "note": "Open-collar knitted polo by Massimo Dutti in strong cobalt. The statement piece of the wardrobe.",
+   "images": {
+    "cutout": "pieces/polo08.webp"
+   },
+   "style": {
+    "tex": "knit",
+    "fit": "regular",
+    "logo": 0
+   }
+  },
+  {
+   "id": "polo09",
+   "slot": "base",
+   "type": "polo",
+   "name": "Navy performance polo",
+   "colors": [
+    {
+     "name": "Navy",
+     "hex": "#29354b"
+    }
+   ],
+   "pattern": "solid",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "warmth": 1,
+   "formality": 3,
+   "rain": false,
+   "note": "Smooth technical polo by Mango with snap buttons. Holds its shape through a long day.",
+   "images": {
+    "cutout": "pieces/polo09.webp"
+   },
+   "style": {
+    "tex": "smooth",
+    "fit": "regular",
+    "logo": 0
+   }
+  },
+  {
+   "id": "polo10",
+   "slot": "base",
+   "type": "polo",
+   "name": "Olive open-collar polo",
+   "colors": [
+    {
+     "name": "Dark olive",
+     "hex": "#5a6056"
+    }
+   ],
+   "pattern": "solid",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "warmth": 1,
+   "formality": 4,
+   "rain": false,
+   "note": "Buttonless open-collar polo by Massimo Dutti with a slight sheen.",
+   "images": {
+    "cutout": "pieces/polo10.webp"
+   },
+   "style": {
+    "tex": "smooth",
+    "fit": "regular",
+    "logo": 0
+   }
+  },
+  {
+   "id": "polo11",
+   "slot": "base",
+   "type": "polo",
+   "name": "Forest green polo",
+   "colors": [
+    {
+     "name": "Forest green",
+     "hex": "#096659"
+    },
+    {
+     "name": "Yellow",
+     "hex": "#e3cf4a"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Cotton pique",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "warmth": 1,
+   "formality": 3,
+   "rain": false,
+   "note": "Deep green Polo Ralph Lauren with a yellow pony. Very close to the color of this house.",
+   "images": {
+    "cutout": "pieces/polo11.webp"
+   },
+   "style": {
+    "tex": "pique",
+    "fit": "regular",
+    "logo": 1
+   }
+  },
+  {
+   "id": "polo12",
+   "slot": "base",
+   "type": "polo",
+   "name": "Turquoise blue polo",
+   "colors": [
+    {
+     "name": "Bright blue",
+     "hex": "#02adfd"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Cotton pique",
+   "seasons": [
+    "spring",
+    "summer"
+   ],
+   "warmth": 1,
+   "formality": 2,
+   "rain": false,
+   "note": "Bright blue Polo Ralph Lauren with a peach pony. Made for summer and light trousers.",
+   "images": {
+    "cutout": "pieces/polo12.webp"
+   },
+   "style": {
+    "tex": "pique",
+    "fit": "regular",
+    "logo": 1
+   }
+  },
+  {
+   "id": "tee01",
+   "slot": "base",
+   "type": "tee",
+   "name": "Striped tee",
+   "colors": [
+    {
+     "name": "Cream",
+     "hex": "#ece5d6"
+    },
+    {
+     "name": "Black",
+     "hex": "#1c1c1e"
+    }
+   ],
+   "pattern": "stripe",
+   "material": "Cotton",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 1,
+   "formality": 2,
+   "rain": false,
+   "note": "Cream tee with fine black stripes and a double-A patch. Good on its own and under an open shirt.",
+   "images": {
+    "cutout": "pieces/tee01.webp"
+   },
+   "style": {
+    "tex": "jersey",
+    "fit": "regular",
+    "logo": 1,
+    "light": 0.76
+   }
+  },
+  {
+   "id": "tee02",
+   "slot": "base",
+   "type": "tee",
+   "name": "Black cherub tee",
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#27323e"
+    }
+   ],
+   "pattern": "graphic",
+   "material": "Cotton",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 1,
+   "formality": 2,
+   "rain": false,
+   "note": "Dark tee by Ementa with a small skating cherub at the chest.",
+   "images": {
+    "cutout": "pieces/tee02.webp"
+   },
+   "style": {
+    "tex": "jersey",
+    "fit": "regular",
+    "logo": 1
+   }
+  },
+  {
+   "id": "tee03",
+   "slot": "base",
+   "type": "tee",
+   "name": "Dusty blue tee",
+   "colors": [
+    {
+     "name": "Dusty blue",
+     "hex": "#5d75a9"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Cotton",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 1,
+   "formality": 2,
+   "rain": false,
+   "note": "Heavier cotton tee by Silbon with a ribbed neck and a small white emblem.",
+   "images": {
+    "cutout": "pieces/tee03.webp"
+   },
+   "style": {
+    "tex": "jersey",
+    "fit": "regular",
+    "logo": 1
+   }
+  },
+  {
+   "id": "tee04",
+   "slot": "base",
+   "type": "tee",
+   "name": "Black Carhartt WIP tee",
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#202730"
+    }
+   ],
+   "pattern": "graphic",
+   "material": "Cotton",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 1,
+   "formality": 2,
+   "rain": false,
+   "note": "Black tee with a white Carhartt WIP 1989 print at the chest.",
+   "images": {
+    "cutout": "pieces/tee04.webp"
+   },
+   "style": {
+    "tex": "jersey",
+    "fit": "regular",
+    "logo": 2
+   }
+  },
+  {
+   "id": "tee05",
+   "slot": "base",
+   "type": "tee",
+   "name": "Sage embossed tee",
+   "colors": [
+    {
+     "name": "Sage green",
+     "hex": "#5c7772"
+    }
+   ],
+   "pattern": "texture",
+   "material": "Cotton",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 1,
+   "formality": 2,
+   "rain": false,
+   "note": "Tonal tee by Silbon with the name embossed across the chest.",
+   "images": {
+    "cutout": "pieces/tee05.webp"
+   },
+   "style": {
+    "tex": "jersey",
+    "fit": "regular",
+    "logo": 1
+   }
+  },
+  {
+   "id": "tee06",
+   "slot": "base",
+   "type": "tee",
+   "name": "Black NBA Atelier tee",
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#232a33"
+    },
+    {
+     "name": "White",
+     "hex": "#e4eae8"
+    }
+   ],
+   "pattern": "graphic",
+   "material": "Cotton",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 1,
+   "formality": 2,
+   "rain": false,
+   "note": "Black tee with a varsity-style NBA Atelier print. The sportiest top here.",
+   "images": {
+    "cutout": "pieces/tee06.webp"
+   },
+   "style": {
+    "tex": "jersey",
+    "fit": "regular",
+    "logo": 3
+   }
+  },
+  {
+   "id": "tee07",
+   "slot": "base",
+   "type": "tee",
+   "name": "Ecru Legacy Court tee",
+   "colors": [
+    {
+     "name": "Ecru",
+     "hex": "#edeae4"
+    }
+   ],
+   "pattern": "graphic",
+   "material": "Cotton",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 1,
+   "formality": 2,
+   "rain": false,
+   "note": "Off-white tee by Les Deux with a small chest print. A softer choice than plain white.",
+   "images": {
+    "cutout": "pieces/tee07.webp"
+   },
+   "style": {
+    "tex": "jersey",
+    "fit": "regular",
+    "logo": 1
+   }
+  },
+  {
+   "id": "snkr01",
+   "slot": "shoes",
+   "type": "runner",
+   "name": "White mesh runners",
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#e6e6e3"
+    },
+    {
+     "name": "Black",
+     "hex": "#34383b"
+    }
+   ],
+   "pattern": "texture",
+   "material": "Mesh",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "warmth": 2,
+   "formality": 1,
+   "rain": false,
+   "note": "Chunky white and black mesh runners on a cream sole. Best with jeans or relaxed trousers.",
+   "images": {
+    "cutout": "pieces/snkr01.webp"
+   },
+   "style": {
+    "tex": "mesh",
+    "fit": "chunky",
+    "logo": 0
+   }
+  },
+  {
+   "id": "snkr02",
+   "slot": "shoes",
+   "type": "sneaker",
+   "name": "White Veja sneakers, gum sole",
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#e2ddd4"
+    },
+    {
+     "name": "Black",
+     "hex": "#23262b"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Leather",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 2,
+   "formality": 3,
+   "rain": false,
+   "note": "White leather Veja with a black V and gum sole. Goes with nearly everything here.",
+   "images": {
+    "cutout": "pieces/snkr02.webp"
+   },
+   "style": {
+    "tex": "leather",
+    "fit": "low",
+    "logo": 0
+   }
+  },
+  {
+   "id": "snkr03",
+   "slot": "shoes",
+   "type": "sneaker",
+   "name": "Black leather sneakers",
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#3b4143"
+    },
+    {
+     "name": "White",
+     "hex": "#dedbd2"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Leather",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "warmth": 2,
+   "formality": 4,
+   "rain": true,
+   "note": "Minimal black leather sneakers with a white sole and tan lining. The business casual pair.",
+   "images": {
+    "cutout": "pieces/snkr03.webp"
+   },
+   "style": {
+    "tex": "leather",
+    "fit": "low",
+    "logo": 0
+   }
+  },
+  {
+   "id": "snkr04",
+   "slot": "shoes",
+   "type": "sneaker",
+   "name": "Cream Veja sneakers, suede toe",
+   "colors": [
+    {
+     "name": "Cream",
+     "hex": "#e6dcc6"
+    },
+    {
+     "name": "Tan",
+     "hex": "#a07a3c"
+    }
+   ],
+   "pattern": "solid",
+   "material": "Leather and suede",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "warmth": 2,
+   "formality": 3,
+   "rain": false,
+   "note": "Retro cream leather Veja with sand suede and an ochre V. Warm and easy with camel or denim.",
+   "images": {
+    "cutout": "pieces/snkr04.webp"
+   },
+   "style": {
+    "tex": "suede",
+    "fit": "low",
+    "logo": 0
+   }
+  }
+ ],
+ "looks": [
+  {
+   "pieces": [
+    "tee01",
+    "shirt03",
+    "chino02",
+    "snkr02"
+   ],
+   "image": "looks/look01.jpg",
+   "spots": {
+    "shirt03": [
+     57,
+     33
+    ],
+    "tee01": [
+     48,
+     39
+    ],
+    "chino02": [
+     54,
+     67
+    ],
+    "snkr02": [
+     59,
+     96
+    ]
+   }
+  }
+ ],
+ "front": [
+  "shirt03",
+  "tee01",
+  "chino02",
+  "snkr02",
+  "polo04",
+  "jean01",
+  "polo08",
+  "snkr03"
+ ],
+ "picks": [
+  {
+   "occasion": "weekend",
+   "title": "Off Duty",
+   "pieces": [
+    "shirt03",
+    "tee01",
+    "chino02",
+    "snkr02"
+   ],
+   "text": [
+    "The black stripes, the black V and the gum sole all repeat something, so four plain pieces look planned.",
+    "Washed blue over cream over olive: soft at the top, darker below. The open shirt draws two long lines down the front."
+   ]
+  },
+  {
+   "occasion": "weekend",
+   "title": "Sunday Paper",
+   "pieces": [
+    "over03",
+    "polo11",
+    "chino01",
+    "snkr04"
+   ],
+   "text": [
+    "Two greens far enough apart to look chosen, over camel and cream."
+   ]
+  },
+  {
+   "occasion": "weekend",
+   "title": "Plain Speaking",
+   "pieces": [
+    "over02",
+    "tee02",
+    "jean01",
+    "snkr02"
+   ],
+   "text": [
+    "Grey, black, indigo, white. No color at all, so the brushed flannel and the raw denim carry it."
+   ]
+  },
+  {
+   "occasion": "travel",
+   "title": "Window Seat",
+   "pieces": [
+    "over03",
+    "polo09",
+    "chino01",
+    "snkr03"
+   ],
+   "text": [
+    "Navy under washed green, with camel to warm both up.",
+    "Soft enough for a long seat, neat enough to go straight to a meeting."
+   ]
+  },
+  {
+   "occasion": "weekend",
+   "title": "Slow Saturday",
+   "pieces": [
+    "over02",
+    "tee01",
+    "jean01",
+    "snkr02"
+   ],
+   "text": [
+    "The stripe wakes up a grey and indigo outfit, and the black V on the sneakers repeats it."
+   ]
+  },
+  {
+   "occasion": "travel",
+   "title": "Departures",
+   "pieces": [
+    "over02",
+    "polo03",
+    "jean01",
+    "snkr01"
+   ],
+   "text": [
+    "The washed green is the only color, so it stays easy between grey flannel and dark denim.",
+    "The runners are for walking, and the straight leg gives them room."
+   ]
+  },
+  {
+   "occasion": "dinner",
+   "title": "The Cobalt One",
+   "pieces": [
+    "over02",
+    "polo08",
+    "chino01",
+    "snkr02"
+   ],
+   "text": [
+    "Cobalt and camel sit on opposite sides of the color wheel, so each makes the other look richer.",
+    "The grey flannel turns the volume down. Take it off when you want the blue to be the story."
+   ]
+  },
+  {
+   "occasion": "dinner",
+   "title": "After Eight",
+   "pieces": [
+    "over01",
+    "polo06",
+    "jean02",
+    "snkr03"
+   ],
+   "text": [
+    "A cool, tonal look: near-black, slate teal and pale grey. The black sneakers finish it cleanly."
+   ]
+  },
+  {
+   "occasion": "dinner",
+   "title": "Low Light",
+   "pieces": [
+    "over01",
+    "polo04",
+    "jean02",
+    "snkr03"
+   ],
+   "text": [
+    "Dark, light, mid, dark. The sand polo is framed by the black overshirt, which keeps the eye near your face.",
+    "The black sneakers close the look where the overshirt started it."
+   ]
+  },
+  {
+   "occasion": "weekend",
+   "title": "Workshop",
+   "pieces": [
+    "over03",
+    "tee07",
+    "jean01",
+    "snkr04"
+   ],
+   "text": [
+    "Two denims work here because they differ in both color and depth: washed green and dark indigo.",
+    "The ecru tee is the pause between them, and the cream sneakers repeat it."
+   ]
+  },
+  {
+   "occasion": "business",
+   "title": "First Meeting",
+   "pieces": [
+    "over01",
+    "shirt01",
+    "chino01",
+    "snkr03"
+   ],
+   "text": [
+    "Built like a blazer outfit without the blazer: dark layer, pale shirt, camel trousers, dark shoes.",
+    "The strong contrast is on the edges, and the soft blue keeps it gentle at the face."
+   ]
+  },
+  {
+   "occasion": "work",
+   "title": "The Commute",
+   "pieces": [
+    "over01",
+    "shirt03",
+    "chino01",
+    "snkr04"
+   ],
+   "text": [
+    "Denim under a sharp dark layer makes the shirt look dressier than it is.",
+    "Camel trousers and cream shoes keep the lower half light and warm."
+   ]
+  },
+  {
+   "occasion": "work",
+   "title": "Soft Tailoring",
+   "pieces": [
+    "over01",
+    "polo11",
+    "jean02",
+    "snkr03"
+   ],
+   "text": [
+    "Forest green under near-black looks expensive, and the grey trousers stop it from getting heavy."
+   ]
+  },
+  {
+   "occasion": "work",
+   "title": "Open Collar",
+   "pieces": [
+    "shirt01",
+    "chino02",
+    "snkr04"
+   ],
+   "text": [
+    "Pale blue and olive is the easiest pairing in menswear, and it never looks like an effort.",
+    "The tan suede toe warms up two cool colors."
+   ]
+  },
+  {
+   "occasion": "work",
+   "title": "House Green",
+   "pieces": [
+    "polo11",
+    "chino01",
+    "snkr04"
+   ],
+   "text": [
+    "A deep green against camel is rich without being loud.",
+    "The ochre on the sneakers and the yellow pony are close cousins, a small detail that pays off."
+   ]
+  },
+  {
+   "occasion": "dinner",
+   "title": "Night Garden",
+   "pieces": [
+    "shirt02",
+    "jean02",
+    "snkr03"
+   ],
+   "text": [
+    "One busy piece, two calm ones. The print already holds navy and cream, so nothing else needs to add color."
+   ]
+  },
+  {
+   "occasion": "business",
+   "title": "No Tie",
+   "pieces": [
+    "polo07",
+    "chino01",
+    "snkr03"
+   ],
+   "text": [
+    "The zip collar and the dark olive do the job of a shirt and tie in a warmer room.",
+    "Dark top, light trousers, dark shoe: simple and deliberate."
+   ]
+  },
+  {
+   "occasion": "work",
+   "title": "Second Coffee",
+   "pieces": [
+    "polo09",
+    "jean02",
+    "snkr02"
+   ],
+   "text": [
+    "Navy and pale grey, crisp and cool. The white sneakers keep it from feeling like a uniform."
+   ]
+  },
+  {
+   "occasion": "dinner",
+   "title": "Table for Two",
+   "pieces": [
+    "polo01",
+    "chino01",
+    "snkr03"
+   ],
+   "text": [
+    "The textured knit catches evening light, which a flat cotton would not.",
+    "Near-black to camel to black gives a clean break at the waist."
+   ]
+  },
+  {
+   "occasion": "weekend",
+   "title": "Soft Pink",
+   "pieces": [
+    "polo02",
+    "chino02",
+    "snkr02"
+   ],
+   "text": [
+    "Pink with olive works because green is its opposite, and because the olive is muted enough to let it lead."
+   ]
+  },
+  {
+   "occasion": "active",
+   "title": "Fresh Air",
+   "pieces": [
+    "tee06",
+    "jean02",
+    "snkr01"
+   ],
+   "text": [
+    "The varsity print is the loud part, so the rest is grey and white.",
+    "The chunky runners balance the big lettering."
+   ]
+  },
+  {
+   "occasion": "dinner",
+   "title": "Last Order",
+   "pieces": [
+    "polo04",
+    "chino02",
+    "snkr04"
+   ],
+   "text": [
+    "Sand, olive and cream are one warm family in three depths.",
+    "The knit polo has just enough polish for a good restaurant in summer."
+   ]
+  }
+ ]
+}

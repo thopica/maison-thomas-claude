@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maison Thomas</title>
+<meta name="claude:search" content="Maison Thomas is a personal wardrobe presented like a luxury menswear store. Browse every garment by type, color and season, open a piece to see it large, and ask the stylist for an outfit by occasion, mood and temperature. Each outfit opens as a magazine page with clickable garments, swaps, styling notes and a palette. Cream pages, dark green italic headlines, a wood-panelled room. Also: lookbook, digital closet, outfit planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A personal wardrobe, browsed like a menswear store, with a stylist that puts the outfits together.">
+<meta property="og:title" content="Maison Thomas">
+<meta property="og:description" content="One wardrobe, worn daily. Browse it, or ask the stylist for a look.">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header id="top">
+  <nav aria-label="Main">
+    <a href="#today" data-nav="today">Today</a>
+    <a href="#wardrobe" data-nav="wardrobe">Wardrobe</a>
+    <a href="#stylist" data-nav="stylist">Stylist</a>
+  </nav>
+  <a class="brand" href="#today" aria-label="Maison Thomas, today's look">Maison Thomas</a>
+  <div class="tools"><claude-share></claude-share><a href="#history" data-nav="history" id="nav-history" hidden>Wear history</a><a class="mark" href="#saved" data-nav="saved" aria-label="Saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></a></div>
+</header>
+<main id="main" tabindex="-1"><p class="wait">Opening the wardrobe…</p></main>
+<footer>
+  <p class="brand">Maison Thomas</p>
+  <nav aria-label="Footer"><a href="#today">Today</a><a href="#wardrobe">Wardrobe</a><a href="#stylist">Stylist</a><a href="#saved">Saved</a></nav>
+  <p id="foot-note">One wardrobe, worn daily. Nothing here is for sale.</p>
+</footer>
+<p id="toast" role="status" aria-live="polite"></p>
+<script src="js/draw.js"></script>
+<script src="js/stylist.js"></script>
+<script src="js/local.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+{
+ "front": [
+  "shirt03",
+  "tee01",
+  "chino02",
+  "snkr02",
+  "polo04",
+  "jean01",
+  "polo08",
+  "snkr03"
+ ],
+ "pieces": {
+  "chino01": {
+   "tex": "twill",
+   "fit": "slim",
+   "logo": 0
+  },
+  "chino02": {
+   "tex": "twill",
+   "fit": "straight",
+   "logo": 0
+  },
+  "jean01": {
+   "tex": "denim",
+   "fit": "straight",
+   "logo": 0,
+   "crop": true
+  },
+  "jean02": {
+   "tex": "twill",
+   "fit": "slim",
+   "logo": 0
+  },
+  "shirt01": {
+   "tex": "oxford",
+   "fit": "regular",
+   "logo": 1
+  },
+  "shirt02": {
+   "tex": "print",
+   "fit": "regular",
+   "logo": 0,
+   "light": 0.5
+  },
+  "shirt03": {
+   "tex": "denim",
+   "fit": "regular",
+   "logo": 1
+  },
+  "shirt04": {
+   "tex": "denim",
+   "fit": "regular",
+   "logo": 0
+  },
+  "over01": {
+   "tex": "smooth",
+   "fit": "regular",
+   "logo": 0
+  },
+  "over02": {
+   "tex": "brushed",
+   "fit": "regular",
+   "logo": 0
+  },
+  "over03": {
+   "tex": "denim",
+   "fit": "regular",
+   "logo": 1
+  },
+  "polo01": {
+   "tex": "knit",
+   "fit": "regular",
+   "logo": 0
+  },
+  "polo02": {
+   "tex": "pique",
+   "fit": "regular",
+   "logo": 1
+  },
+  "polo03": {
+   "tex": "pique",
+   "fit": "regular",
+   "logo": 1
+  },
+  "polo04": {
+   "tex": "knit",
+   "fit": "regular",
+   "logo": 0
+  },
+  "polo05": {
+   "tex": "pique",
+   "fit": "regular",
+   "logo": 1
+  },
+  "polo06": {
+   "tex": "pique",
+   "fit": "regular",
+   "logo": 1
+  },
+  "polo07": {
+   "tex": "smooth",
+   "fit": "regular",
+   "logo": 0
+  },
+  "polo08": {
+   "tex": "knit",
+   "fit": "regular",
+   "logo": 0
+  },
+  "polo09": {
+   "tex": "smooth",
+   "fit": "regular",
+   "logo": 0
+  },
+  "polo10": {
+   "tex": "smooth",
+   "fit": "regular",
+   "logo": 0
+  },
+  "polo11": {
+   "tex": "pique",
+   "fit": "regular",
+   "logo": 1
+  },
+  "polo12": {
+   "tex": "pique",
+   "fit": "regular",
+   "logo": 1
+  },
+  "tee01": {
+   "tex": "jersey",
+   "fit": "regular",
+   "logo": 1,
+   "light": 0.76
+  },
+  "tee02": {
+   "tex": "jersey",
+   "fit": "regular",
+   "logo": 1
+  },
+  "tee03": {
+   "tex": "jersey",
+   "fit": "regular",
+   "logo": 1
+  },
+  "tee04": {
+   "tex": "jersey",
+   "fit": "regular",
+   "logo": 2
+  },
+  "tee05": {
+   "tex": "jersey",
+   "fit": "regular",
+   "logo": 1
+  },
+  "tee06": {
+   "tex": "jersey",
+   "fit": "regular",
+   "logo": 3
+  },
+  "tee07": {
+   "tex": "jersey",
+   "fit": "regular",
+   "logo": 1
+  },
+  "snkr01": {
+   "tex": "mesh",
+   "fit": "chunky",
+   "logo": 0
+  },
+  "snkr02": {
+   "tex": "leather",
+   "fit": "low",
+   "logo": 0
+  },
+  "snkr03": {
+   "tex": "leather",
+   "fit": "low",
+   "logo": 0
+  },
+  "snkr04": {
+   "tex": "suede",
+   "fit": "low",
+   "logo": 0
+  }
+ },
+ "picks": [
+  {
+   "occasion": "weekend",
+   "title": "Off Duty",
+   "pieces": [
+    "shirt03",
+    "tee01",
+    "chino02",
+    "snkr02"
+   ],
+   "text": [
+    "The black stripes, the black V and the gum sole all repeat something, so four plain pieces look planned.",
+    "Washed blue over cream over olive: soft at the top, darker below. The open shirt draws two long lines down the front."
+   ]
+  },
+  {
+   "occasion": "weekend",
+   "title": "Sunday Paper",
+   "pieces": [
+    "over03",
+    "polo11",
+    "chino01",
+    "snkr04"
+   ],
+   "text": [
+    "Two greens far enough apart to look chosen, over camel and cream."
+   ]
+  },
+  {
+   "occasion": "weekend",
+   "title": "Plain Speaking",
+   "pieces": [
+    "over02",
+    "tee02",
+    "jean01",
+    "snkr02"
+   ],
+   "text": [
+    "Grey, black, indigo, white. No color at all, so the brushed flannel and the raw denim carry it."
+   ]
+  },
+  {
+   "occasion": "travel",
+   "title": "Window Seat",
+   "pieces": [
+    "over03",
+    "polo09",
+    "chino01",
+    "snkr03"
+   ],
+   "text": [
+    "Navy under washed green, with camel to warm both up.",
+    "Soft enough for a long seat, neat enough to go straight to a meeting."
+   ]
+  },
+  {
+   "occasion": "weekend",
+   "title": "Slow Saturday",
+   "pieces": [
+    "over02",
+    "tee01",
+    "jean01",
+    "snkr02"
+   ],
+   "text": [
+    "The stripe wakes up a grey and indigo outfit, and the black V on the sneakers repeats it."
+   ]
+  },
+  {
+   "occasion": "travel",
+   "title": "Departures",
+   "pieces": [
+    "over02",
+    "polo03",
+    "jean01",
+    "snkr01"
+   ],
+   "text": [
+    "The washed green is the only color, so it stays easy between grey flannel and dark denim.",
+    "The runners are for walking, and the straight leg gives them room."
+   ]
+  },
+  {
+   "occasion": "dinner",
+   "title": "The Cobalt One",
+   "pieces": [
+    "over02",
+    "polo08",
+    "chino01",
+    "snkr02"
+   ],
+   "text": [
+    "Cobalt and camel sit on opposite sides of the color wheel, so each makes the other look richer.",
+    "The grey flannel turns the volume down. Take it off when you want the blue to be the story."
+   ]
+  },
+  {
+   "occasion": "dinner",
+   "title": "After Eight",
+   "pieces": [
+    "over01",
+    "polo06",
+    "jean02",
+    "snkr03"
+   ],
+   "text": [
+    "A cool, tonal look: near-black, slate teal and pale grey. The black sneakers finish it cleanly."
+   ]
+  },
+  {
+   "occasion": "dinner",
+   "title": "Low Light",
+   "pieces": [
+    "over01",
+    "polo04",
+    "jean02",
+    "snkr03"
+   ],
+   "text": [
+    "Dark, light, mid, dark. The sand polo is framed by the black overshirt, which keeps the eye near your face.",
+    "The black sneakers close the look where the overshirt started it."
+   ]
+  },
+  {
+   "occasion": "weekend",
+   "title": "Workshop",
+   "pieces": [
+    "over03",
+    "tee07",
+    "jean01",
+    "snkr04"
+   ],
+   "text": [
+    "Two denims work here because they differ in both color and depth: washed green and dark indigo.",
+    "The ecru tee is the pause between them, and the cream sneakers repeat it."
+   ]
+  },
+  {
+   "occasion": "business",
+   "title": "First Meeting",
+   "pieces": [
+    "over01",
+    "shirt01",
+    "chino01",
+    "snkr03"
+   ],
+   "text": [
+    "Built like a blazer outfit without the blazer: dark layer, pale shirt, camel trousers, dark shoes.",
+    "The strong contrast is on the edges, and the soft blue keeps it gentle at the face."
+   ]
+  },
+  {
+   "occasion": "work",
+   "title": "The Commute",
+   "pieces": [
+    "over01",
+    "shirt03",
+    "chino01",
+    "snkr04"
+   ],
+   "text": [
+    "Denim under a sharp dark layer makes the shirt look dressier than it is.",
+    "Camel trousers and cream shoes keep the lower half light and warm."
+   ]
+  },
+  {
+   "occasion": "work",
+   "title": "Soft Tailoring",
+   "pieces": [
+    "over01",
+    "polo11",
+    "jean02",
+    "snkr03"
+   ],
+   "text": [
+    "Forest green under near-black looks expensive, and the grey trousers stop it from getting heavy."
+   ]
+  },
+  {
+   "occasion": "work",
+   "title": "Open Collar",
+   "pieces": [
+    "shirt01",
+    "chino02",
+    "snkr04"
+   ],
+   "text": [
+    "Pale blue and olive is the easiest pairing in menswear, and it never looks like an effort.",
+    "The tan suede toe warms up two cool colors."
+   ]
+  },
+  {
+   "occasion": "work",
+   "title": "House Green",
+   "pieces": [
+    "polo11",
+    "chino01",
+    "snkr04"
+   ],
+   "text": [
+    "A deep green against camel is rich without being loud.",
+    "The ochre on the sneakers and the yellow pony are close cousins, a small detail that pays off."
+   ]
+  },
+  {
+   "occasion": "dinner",
+   "title": "Night Garden",
+   "pieces": [
+    "shirt02",
+    "jean02",
+    "snkr03"
+   ],
+   "text": [
+    "One busy piece, two calm ones. The print already holds navy and cream, so nothing else needs to add color."
+   ]
+  },
+  {
+   "occasion": "business",
+   "title": "No Tie",
+   "pieces": [
+    "polo07",
+    "chino01",
+    "snkr03"
+   ],
+   "text": [
+    "The zip collar and the dark olive do the job of a shirt and tie in a warmer room.",
+    "Dark top, light trousers, dark shoe: simple and deliberate."
+   ]
+  },
+  {
+   "occasion": "work",
+   "title": "Second Coffee",
+   "pieces": [
+    "polo09",
+    "jean02",
+    "snkr02"
+   ],
+   "text": [
+    "Navy and pale grey, crisp and cool. The white sneakers keep it from feeling like a uniform."
+   ]
+  },
+  {
+   "occasion": "dinner",
+   "title": "Table for Two",
+   "pieces": [
+    "polo01",
+    "chino01",
+    "snkr03"
+   ],
+   "text": [
+    "The textured knit catches evening light, which a flat cotton would not.",
+    "Near-black to camel to black gives a clean break at the waist."
+   ]
+  },
+  {
+   "occasion": "weekend",
+   "title": "Soft Pink",
+   "pieces": [
+    "polo02",
+    "chino02",
+    "snkr02"
+   ],
+   "text": [
+    "Pink with olive works because green is its opposite, and because the olive is muted enough to let it lead."
+   ]
+  },
+  {
+   "occasion": "active",
+   "title": "Fresh Air",
+   "pieces": [
+    "tee06",
+    "jean02",
+    "snkr01"
+   ],
+   "text": [
+    "The varsity print is the loud part, so the rest is grey and white.",
+    "The chunky runners balance the big lettering."
+   ]
+  },
+  {
+   "occasion": "dinner",
+   "title": "Last Order",
+   "pieces": [
+    "polo04",
+    "chino02",
+    "snkr04"
+   ],
+   "text": [
+    "Sand, olive and cream are one warm family in three depths.",
+    "The knit polo has just enough polish for a good restaurant in summer."
+   ]
+  }
+ ]
+}
