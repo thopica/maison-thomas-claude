@@ -2,8 +2,6 @@
 
 A personal wardrobe presented like a menswear store, with a stylist that builds outfits from it.
 
-**Live:** https://thopica.github.io/maison-thomas-claude/
-
 ## Run it on your computer
 
 ```
@@ -27,3 +25,7 @@ Open http://localhost:8000. There is no build step, no account and no API key.
 Bookmarks and wear history stay in the visitor's own browser. Open `#mine` on your own device to switch on wear history, wardrobe gaps and picture requests there. "Use the weather where I am" sends a position rounded to about 10 km to [Open-Meteo](https://open-meteo.com/).
 
 The stylist's rules and their published sources are listed in [stylist/SOURCES.md](stylist/SOURCES.md).
+
+## Hosting
+
+Vercel serves the files as they are: `vercel.json` skips the install and build steps.
